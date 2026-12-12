@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortzly AI — Short video studio</title>
+<style>
+:root{--bg:#090914;--panel:#121222;--panel2:#19192d;--line:#292943;--text:#f4f3ff;--muted:#a5a4bd;--purple:#8b5cf6;--pink:#ec4899;--cyan:#67e8f9;--good:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#31205c 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;color:white;font-weight:700;border-radius:11px;padding:11px 15px;background:linear-gradient(110deg,var(--purple),var(--pink));transition:.18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button.secondary{background:#24243b;border:1px solid var(--line);color:#e8e7ff}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button.danger{background:#48202e;border:1px solid #713247}.wrap{max-width:1180px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;letter-spacing:-.7px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#9b5cff,#ec4899);display:grid;place-items:center;box-shadow:0 7px 25px #8b5cf655}.logo span{font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700}.status{font-size:12px;color:var(--good);border:1px solid #28533e;background:#10251c;padding:7px 11px;border-radius:30px}
+.hero{margin-bottom:26px}.eyebrow{color:#c4a8ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.07;letter-spacing:-2px;margin:9px 0 10px}.gradient{background:linear-gradient(90deg,#c4a8ff,#f0a3d5);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:700px;margin:0}
+.layout{display:grid;grid-template-columns: minmax(280px, .82fr) minmax(0,1.5fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#17172a,#11111f);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0002}.panel h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;font-size:12px;color:#d4d2e8;font-weight:700;margin-bottom:7px}input,textarea,select{width:100%;border:1px solid #343450;background:#0d0d1a;color:var(--text);border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1}.full{width:100%;margin-top:5px}.hint{font-size:11px;color:var(--muted);margin-top:10px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{padding:8px 12px;font-size:12px;background:#202039;color:#b9b8d0;border:1px solid var(--line);border-radius:9px}.tab.active{background:#35245a;color:#fff;border-color:#8056d7}
+.outputHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.outputHead h2{margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:11px;padding:8px 10px}.result{display:none}.result.show{display:block}.placeholder{border:1px dashed #3b3b58;border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}.placeholder .big{font-size:35px;margin-bottom:10px}.placeholder strong{color:#e7e5ff;display:block;margin-bottom:4px}
+.block{background:#0d0d1b;border:1px solid #292941;border-radius:13px;padding:15px;margin:12px 0}.blocktop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.blocktop b{font-size:12px;color:#cbb6ff;text-transform:uppercase;letter-spacing:.8px}.mini{font-size:10px;padding:6px 8px;background:#24243b;border:1px solid var(--line)}.content{white-space:pre-wrap;color:#e8e7f4;font-size:14px}.scenegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scene{background:#151528;border:1px solid #30304a;border-radius:12px;padding:13px}.scene strong{font-size:12px;color:#d4bfff}.scene p{font-size:13px;color:#d9d8e8;margin:7px 0}.scene small{color:var(--muted)}
+.saved{margin-top:18px}.savedlist{display:grid;gap:8px}.saveditem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d0d1b;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:12px}.saveditem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saveditem button{padding:6px 8px;font-size:10px}
+footer{color:#77768f;font-size:11px;text-align:center;padding:24px 0 8px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#24243b;border:1px solid #555078;color:white;padding:10px 15px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:780px){.wrap{padding:16px}.layout{grid-template-columns:1fr}header{margin-bottom:25px}.scenegrid{grid-template-columns:1fr}.outputHead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo"><span>▶</span></div><div>SHORTZLY AI<small>SHORT VIDEO STUDIO</small></div></div>
+ <div class="status">● BEZPLATNÁ VERZIA</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Tvoj nápad. Tvoje ďalšie video.</div>
+ <h1>Vytvor obsah, ktorý <span class="gradient">zaujme.</span></h1>
+ <p>Vymysli scenár na TikTok, Reels alebo YouTube Shorts. Vygeneruj scény, titulky a hashtagy — všetko na jednej stránke.</p>
+</section>
+<div class="layout">
+ <aside>
+  <section class="panel">
+   <h2>Vytvor nové video</h2><p class="sub">Vyplň pár detailov a stlač tlačidlo.</p>
+   <div class="field"><label for="topic">O čom bude video?</label><textarea id="topic" placeholder="Napr. 5 zaujímavých faktov o vesmíre..."></textarea></div>
+   <div class="field"><label for="platform">Platforma</label><select id="platform"><option>TikTok</option><option>YouTube Shorts</option><option>Instagram Reels</option></select></div>
+   <div class="row">
+    <div class="field"><label for="duration">Dĺžka</label><select id="duration"><option value="15">15 sekúnd</option><option value="30" selected>30 sekúnd</option><option value="45">45 sekúnd</option><option value="60">60 sekúnd</option></select></div>
+    <div class="field"><label for="style">Štýl</label><select id="style"><option value="energeticky">Energetický</option><option value="zaujimavy">Zaujímavý</option><option value="vtipny">Vtipný</option><option value="motivacny">Motivačný</option><option value="pribeh">Príbeh</option></select></div>
+   </div>
+   <div class="field"><label for="audience">Pre koho? (nepovinné)</label><input id="audience" placeholder="Napr. fanúšikovia hier"></div>
+   <button class="full" id="generate">✦ Vygenerovať scenár</button>
+   <p class="hint">Funguje priamo v tvojom prehliadači. Nepotrebuje účet ani platené API.</p>
+  </section>
+  <section class="panel saved">
+   <div class="outputHead"><div><h2>Uložené projekty</h2><p class="sub" style="margin:3px 0 0">Uložené iba v tomto prehliadači.</p></div><button class="ghost" id="clearSaved">Vymazať</button></div>
+   <div class="savedlist" id="savedList"><div class="hint">Zatiaľ tu nič nie je.</div></div>
+  </section>
+ </aside>
+ <main class="panel">
+  <div class="outputHead"><div><h2>Tvoje video</h2><p class="sub" style="margin:3px 0 0">Výsledok sa zobrazí tu.</p></div><div class="actions" id="resultActions" style="display:none"><button class="secondary" id="save">Uložiť</button><button class="secondary" id="export">Exportovať .TXT</button></div></div>
+  <div class="placeholder" id="placeholder"><div class="big">✧</div><strong>Čakám na tvoj nápad</strong>Napíš tému videa a ja ti pripravím scenár, scény, titulky a hashtagy.</div>
+  <div class="result" id="result">
+   <div class="tabs"><button class="tab active" data-tab="script">Scenár</button><button class="tab" data-tab="scenes">Scény</button><button class="tab" data-tab="extras">Titulky a hashtagy</button></div>
+   <div id="tab-script">
+    <div class="block"><div class="blocktop"><b>Hook — prvé sekundy</b><button class="mini" data-copy="hook">Kopírovať</button></div><div class="content" id="hook"></div></div>
+    <div class="block"><div class="blocktop"><b>Celý scenár</b><button class="mini" data-copy="scriptText">Kopírovať</button></div><div class="content" id="scriptText"></div></div>
+    <div class="actions"><button class="secondary" id="speak">▶ Prehrať hlasom</button><button class="ghost" id="stopSpeak">■ Zastaviť</button></div>
+   </div>
+   <div id="tab-scenes" style="display:none"><div class="scenegrid" id="scenes"></div></div>
+   <div id="tab-extras" style="display:none">
+    <div class="block"><div class="blocktop"><b>Text na obrazovku / popis</b><button class="mini" data-copy="caption">Kopírovať</button></div><div class="content" id="caption"></div></div>
+    <div class="block"><div class="blocktop"><b>Hashtagy</b><button class="mini" data-copy="hashtags">Kopírovať</button></div><div class="content" id="hashtags"></div></div>
+   </div>
+  </div>
+ </main>
+</div>
+<footer>SHORTZLY AI · Vytvorené pre tvorcov · Tvoje projekty zostávajú v tvojom zariadení</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let current=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function cleanTopic(s){return s.trim().replace(/[.!?]+$/,'')}
+function makeProject(){
+ const topic=cleanTopic($('topic').value);
+ if(!topic){toast('Najprv napíš tému videa.');$('topic').focus();return}
+ const duration=+$('duration').value, platform=$('platform').value, style=$('style').value, audience=$('audience').value.trim();
+ const tone={energeticky:'Počúvaj, toto musíš vedieť!',zaujimavy:'Toto je oveľa zaujímavejšie, než sa zdá.',vtipny:'Dobre, toto je trochu šialené…',motivacny:'Možno práve toto potrebuješ počuť.',pribeh:'Predstav si, že sa to stane práve tebe…'}[style];
+ const hooks=[`Vedел si, že téma „${topic}“ skrýva niečo, čo väčšina ľudí prehliada?`,`Zostaň do konca — dnes si ukážeme ${topic.toLowerCase()}!`,`Toto ti môže úplne zmeniť pohľad na: ${topic.toLowerCase()}.`];
+ const hook=hooks[Math.floor(Math.random()*hooks.length)];
+ const intro=`${tone} Dnes sa pozrieme na ${topic.toLowerCase()}. ${audience?`Ak ťa zaujíma ${audience.toLowerCase()}, toto video je pre teba. `:''}Poďme rovno na to.`;
+ const middle=style==='vtipny'?`Predstav si, že o tom rozprávaš kamarátovi. ${topic} — znie to jednoducho, ale je za tým viac, než čakáš. A práve preto sa oplatí tomu venovať chvíľu.`:style==='motivacny'?`Každý veľký posun začína tým, že sa naučíš niečo nové. ${topic} môže byť presne ten impulz, ktorý ťa posunie ďalej. Dôležité je začať a vydržať.`:style==='pribeh'?`Všetko sa začína obyčajnou otázkou: čo ak je ${topic.toLowerCase()} úplne iné, než si si doteraz myslel? Čím viac sa do toho ponoríš, tým viac súvislostí objavíš.`:`Najprv si zapamätaj jednu vec: ${topic} nie je len obyčajná téma. Súvisí s detailmi, ktoré si na prvý pohľad nemusíš všimnúť. Keď sa na to pozrieš bližšie, začne to dávať zmysel.`;
+ const outro=`Tak čo, prekvapilo ťa to? Napíš do komentára svoj názor a sleduj profil, ak chceš ďalšie podobné videá.`;
+ const script=[hook,intro,middle,outro].join('\\n\\n');
+ const count=duration<=15?3:duration<=30?4:duration<=45?5:6;
+ const beats=[hook,intro,middle,`Ukáž detail alebo príklad k téme „${topic}“.`, `Zhrň najdôležitejšiu myšlienku: čo si má divák zapamätať?`,outro];
+ const visuals=['Rýchly záber, výrazný text cez obraz a okamžitý pohyb kamery.','Ukáž tému priamo na obraze; pridaj krátky nadpis.','Strihaj medzi 2–3 zábermi, zvýrazni kľúčové slová.','Pridaj detailný záber alebo jednoduchú grafiku.','Spomaľ záber a nechaj vyniknúť hlavnú myšlienku.','Ukáž tvár alebo záverečný záber s výzvou na komentár.'];
+ const scenes=beats.slice(0,count).map((text,i)=>({time:`${Math.round(i*duration/count)}–${Math.round((i+1)*duration/count)} s`,text,visual:visuals[i]}));
+ const caption=`${topic}\\n\\n${platform === 'TikTok'?'Sleduj pre ďalšie videá!':'Pozri si video až do konca a napíš svoj názor.'}`;
+ const words=topic.toLowerCase().replace(/[^a-z0-9á-ž ]/gi,'').split(/\\s+/).filter(w=>w.length>3).slice(0,2);
+ const hashtags=['#fyp','#viral','#shorts','#reels',...words.map(w=>'#'+w.replace(/[^a-z0-9]/gi,''))].join(' ');
+ current={id:Date.now(),topic,duration,platform,style,hook,script,scenes,caption,hashtags};
+ $('hook').textContent=hook;$('scriptText').textContent=script;$('caption').textContent=caption;$('hashtags').textContent=hashtags;
+ $('scenes').innerHTML=scenes.map((s,i)=>`<div class="scene"><strong>SCÉNA ${i+1} · ${s.time}</strong><p>${escapeHtml(s.text)}</p><small>🎬 ${escapeHtml(s.visual)}</small></div>`).join('');
+ $('placeholder').style.display='none';$('result').classList.add('show');$('resultActions').style.display='flex';
+ switchTab('script');toast('Scenár je pripravený!');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['script','scenes','extras'].forEach(n=>$('tab-'+n).style.display=n===name?'block':'none')}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('generate').addEventListener('click',makeProject);
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=$(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(v);toast('Skopírované!')}catch(e){toast('Kopírovanie nie je dostupné v tomto prehliadači.')}}));
+$('speak').addEventListener('click',()=>{if(!current)return;if(!('speechSynthesis'in window)){toast('Prehrávanie hlasom tento prehliadač nepodporuje.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(current.script);u.lang='sk-SK';u.rate=1;speechSynthesis.speak(u)});
+$('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel()});
+function projectText(p){return `SHORTZLY AI — ${p.topic}\\nPlatforma: ${p.platform}\\nDĺžka: ${p.duration} sekúnd\\n\\nHOOK\\n${p.hook}\\n\\nSCENÁR\\n${p.script}\\n\\nSCÉNY\\n${p.scenes.map((s,i)=>`${i+1}. ${s.time}\\n${s.text}\\nObraz: ${s.visual}`).join('\\n\\n')}\\n\\nPOPIS\\n${p.caption}\\n\\nHASHTAGY\\n${p.hashtags}`}
+$('export').addEventListener('click',()=>{if(!current)return;const blob=new Blob([projectText(current)],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shortzly-'+current.topic.toLowerCase().replace(/[^a-z0-9]+/gi,'-').slice(0,30)+'.txt';a.click();URL.revokeObjectURL(a.href)});
+function getSaved(){try{return JSON.parse(localStorage.getItem('shortzly_projects')||'[]')}catch(e){return []}}
+function renderSaved(){const list=getSaved();$('savedList').innerHTML=list.length?list.map(p=>`<div class="saveditem"><span title="${escapeHtml(p.topic)}">${escapeHtml(p.topic)} · ${p.platform}</span><div class="actions"><button class="secondary" data-load="${p.id}">Otvoriť</button><button class="danger" data-delete="${p.id}">×</button></div></div>`).join(''):'<div class="hint">Zatiaľ tu nič nie je.</div>';
+ document.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>{current=getSaved().find(p=>p.id==b.dataset.load);if(!current)return;$('topic').value=current.topic;$('platform').value=current.platform;$('duration').value=current.duration;$('hook').textContent=current.hook;$('scriptText').textContent=current.script;$('caption').textContent=current.caption;$('hashtags').textContent=current.hashtags;$('scenes').innerHTML=current.scenes.map((s,i)=>`<div class="scene"><strong>SCÉNA ${i+1} · ${s.time}</strong><p>${escapeHtml(s.text)}</p><small>🎬 ${escapeHtml(s.visual)}</small></div>`).join('');$('placeholder').style.display='none';$('result').classList.add('show');$('resultActions').style.display='flex';switchTab('script');toast('Projekt otvorený.')}));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('shortzly_projects',JSON.stringify(getSaved().filter(p=>p.id!=b.dataset.delete)));renderSaved();toast('Projekt vymazaný.')}))}
+$('save').addEventListener('click',()=>{if(!current)return;const list=getSaved().filter(p=>p.id!==current.id);list.unshift(current);localStorage.setItem('shortzly_projects',JSON.stringify(list.slice(0,20)));renderSaved();toast('Projekt uložený.')});
+$('clearSaved').addEventListener('click',()=>{if(!getSaved().length)return; if(confirm('Naozaj chceš vymazať všetky uložené projekty?')){localStorage.removeItem('shortzly_projects');renderSaved();toast('Uložené projekty vymazané.')}});
+renderSaved();
+</script>
+</body>
+</html>
